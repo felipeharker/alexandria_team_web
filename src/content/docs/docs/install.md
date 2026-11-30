@@ -91,7 +91,8 @@ A connector lets Claude work in a program or system: the open Rhino model, the o
 
 - **Rhino.** Ask Claude to work in Rhino. It opens one if none is running.
 - **CorelDRAW.** Open the document first. Claude never starts CorelDRAW by itself.
-- **SquareCoil.** Everyone signs in with their own SquareCoil login, which goes to Windows Credential Manager, never a file. If your password changes, run `python squarecoil.py login` in `%USERPROFILE%\.alexandria\claude_connectors\squarecoil`.
+- **SquareCoil.** Everyone signs in with their own SquareCoil login, which goes to Windows Credential Manager, never a file. If your password changes, or you skipped the login, double-click **Set Up SquareCoil Connector** in `%USERPROFILE%\.alexandria\claude_connectors\source\squarecoil`: it asks again.
+- **Set one up again.** Each connector has a folder in `%USERPROFILE%\.alexandria\claude_connectors\source`, with its **Set Up … Connector** inside. Double-click it; it only does what's missing.
 - **Something went wrong?** See `install.log` in `%USERPROFILE%\.alexandria\claude_connectors`.
 - **How they work, and how to remove them:** the README of [`alexandria_plugins`](https://github.com/felipeharker/alexandria_plugins), where the three plugins are made.
 

@@ -1,19 +1,17 @@
 ---
-title: Claude in Rhino and CorelDRAW, Set Up by Alexandria Setup
+title: Claude in Rhino and CorelDRAW
 date: 2026-11-19T17:00
 area: Rhino and Grasshopper
 version: '2.20'
 ---
 
-**To get it:** restart Rhino twice, then click **Alexandria Setup**.
+**To get it:** open Claude. Since 2.23 the connectors come with Claude.
 
 ### Claude Connectors
 
-A connector lets Claude work in a program on your PC: the open Rhino model, or the open CorelDRAW document. **Alexandria Setup** now installs both, with nothing to do by hand.
+A connector lets Claude work in a program on your PC: the open Rhino model, or the open CorelDRAW document.
 
-- **A window opens the first time** and shows what it installs.
 - **Rhino** needs 8.19 or later.
 - **CorelDRAW:** open your document first. Claude never starts CorelDRAW by itself.
-- **Afterwards,** quit Claude Desktop from its tray icon and open it again.
 
 [Claude Connectors](/docs/connectors/) has the details.

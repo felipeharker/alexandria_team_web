@@ -5,7 +5,7 @@ area: Rhino and Grasshopper
 version: '2.21'
 ---
 
-**To get it:** restart Rhino twice, click **Install Connectors**, tick **SquareCoil** and install. Then quit Claude Desktop from its tray icon and open it again.
+**To get it:** open Claude. Since 2.23 the connectors come with Claude.
 
 Claude could read the design request lists. Now it reads any project.
 
