@@ -56,21 +56,21 @@ import ToolRow from '../../../components/ToolRow.astro';
 
 </Steps>
 
-{/* The AI connectors (user, 2026-11-25), after the tools: they aren't a tool category, and AlexandriaSetup above is
-    what installs them. Their page is docs/connectors.mdx. */}
+{/* Claude's connectors, after the tools: they aren't a tool category. They come with Claude and set themselves up
+    (user, 2026-11-30); nothing in Rhino installs them. Their page is docs/connectors.mdx. */}
 
-## AI Connectors
+## Claude Connectors
 
 <div class="ax-tool-list not-content">
 <ToolRow title="SquareCoil" art="connector-squarecoil" href="/docs/connectors/">Projects · design requests · customers · read-only · your own login</ToolRow>
-<ToolRow title="Rhino/Grasshopper" art="connector-rhino" href="/docs/connectors/">Claude or Grok in the open Rhino 8 model · Grasshopper too</ToolRow>
-<ToolRow title="CorelDRAW" art="connector-corel" href="/docs/connectors/">Claude or Grok in the open CorelDRAW document</ToolRow>
+<ToolRow title="Rhino/Grasshopper" art="connector-rhino" href="/docs/connectors/">Claude in the open Rhino 8 model · Grasshopper too</ToolRow>
+<ToolRow title="CorelDRAW" art="connector-corel" href="/docs/connectors/">Claude in the open CorelDRAW document</ToolRow>
 </div>
 
 <Steps>
 
-1. **`AlexandriaSetup`** in Rhino · installs all three · no Rhino: [AI connectors](/wiki/downloads/#ai-connectors)
+1. **Open Claude** · **Set Up Connectors** opens by itself · your SquareCoil login, once
 
-2. **Claude** · ready · **Grok** · [add the three plugins](/docs/connectors/#grok)
+2. **Quit Claude** from its tray icon · open it again · ready
 
 </Steps>

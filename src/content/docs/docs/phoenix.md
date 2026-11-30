@@ -67,8 +67,7 @@ A Rhino 8 toolbar for drawing and rendering, from the Alexandria Rhino Tools pac
 
 | Group | Button | Does |
 |---|---|---|
-| Project | Alexandria Setup | Adds the Alexandria Tools tab, imports the DM display modes that ship in the package, adds the *Alexandria* template to *File > New*, a model already set up as Populate Model, Day Render and the design package's first pages leave it, and closes older Alexandria toolbars. Installs the servers behind the connectors for Claude and Grok (Rhino, CorelDRAW and SquareCoil), below. Right click, *Set Panels*: arranges Rhino's right-hand panels to the standard, which Rhino doesn't carry over to a new version |
-| | Install Connectors | Lists the connectors for Claude and Grok, Rhino, CorelDRAW and SquareCoil, with where each stands on this PC, ticks the ones with something to do and installs the ticked ones (*Install Selected*) or all of them (*Install / Update All*) in a window of its own, which asks for the person's own SquareCoil login |
+| Project | Alexandria Setup | Adds the Alexandria Tools tab, imports the DM display modes that ship in the package, adds the *Alexandria* template to *File > New*, a model already set up as Populate Model, Day Render and the design package's first pages leave it, and closes older Alexandria toolbars. Right click, *Set Panels*: arranges Rhino's right-hand panels to the standard, which Rhino doesn't carry over to a new version |
 | | Create Project | Asks for a project name, then opens a folder browser. Copies the project template there as a folder of the project's name and saves the open model in its models folder, `design_models` as the template names it, as `<project>_model_v1.3dm`, spaces as underscores, where you carry on working in the new copy. The model's project name, on its project info page, becomes the project's. The file it came from stays as it was. Never writes over an existing folder |
 | Model | Populate Model | Sets a model up to the standard: inches and the standard tolerances if it's empty, the `DESIGN`, `DETAILS` and `FAB` layers, the Alexandria annotation styles, the render backdrop (a wall, a modeled ground and a scale figure, each on its `RENDER::` layer with its material) and the world light |
 | | Set Material | Lists the layers with sublayers and gives each sublayer of the one you choose a Rhino Plaster material in its display colour, named `MAT_1`, `MAT_2` and on in layer order, after any `MAT_#` another parent's sublayers have. Replaces any material the sublayer or its objects had; leaves `DESIGN::ILLUMS` alone |
@@ -84,9 +83,9 @@ A Rhino 8 toolbar for drawing and rendering, from the Alexandria Rhino Tools pac
 
 Each group's icons have their own colour: orange, green, gold, violet, blue and slate.
 
-### Connectors for Claude and Grok
+### Connectors for Claude
 
-Claude and Grok reach Rhino, CorelDRAW and SquareCoil through Alexandria's plugins, which the team's organization in each has; a plugin only starts a server on the PC. Alexandria Setup puts those servers there, with the installer in `claude_connectors/`: McNeel's Rhino-MCP-Platform package, installed into Rhino from McNeel's server; a CorelDRAW server with its own Python, where CorelDRAW is installed; and a SquareCoil server, signed in with the person's own login. It writes nothing into Claude's settings, and takes out the entries 2.21 and earlier put there, which beside the plugins showed each connector twice. Setup asks the installer whether anything is left to do, and only then opens its window, so a click on a PC that is set up costs a second. *Install Connectors* runs the same installer for the connectors you pick. [INSTALL.md](/docs/install/#connectors-for-claude-and-grok) covers it for whoever uses it, and [claude_connectors/README.md](claude_connectors/README.md) how it works.
+Rhino installs no connectors, and the packages carry none. Claude reaches Rhino, CorelDRAW and SquareCoil through Alexandria's plugin, which is on by default in the team's Claude organization, carries the connectors itself and sets up what they need the first time Claude starts on a PC. It is made in [`alexandria_plugins`](https://github.com/felipeharker/alexandria_plugins). [INSTALL.md](/docs/install/#connectors-for-claude) covers the connectors for whoever uses them.
 
 The render settings change V-Ray's environment, sun, camera and image size, and switch the design's own lighting: every V-Ray light but the world light and the sun. The sky is only ever the background: the objects in front of it get a neutral light, so it doesn't tint them. Only lights change: layers, objects and materials stay as you leave them, so show or hide the wall, ground and scale figure yourself. The drawing and render standards behind the buttons are in [STANDARDS.md](/docs/standards/#drawings).
 
@@ -132,7 +131,6 @@ src/<subcategory>/   one Python 3 script per component (the source of truth)
 icons/               24 px component icons
 toolbar/             one Python 3 script per Alexandria Tools button, its icons and the toolbar file
 dev_tools/           the private Alexandria Dev tab: the Standards Manager, and the Layout and Fabrication Managers while they're off the toolbar
-claude_connectors/   the servers behind the connectors (MCP) for Rhino, CorelDRAW and SquareCoil, which Alexandria's plugins start in Claude and Grok: the installer Alexandria Setup and Install Connectors run, and the servers it installs
 installer/           Install Alexandria Tools: installs or repairs both packages on a PC so Rhino updates them from the shared folder
 standards/           the Rhino files the tools draw from: layers, annotation styles, render assets, sign details and layouts (.3dm), the Rhino template made from them, and the DM display modes (.ini)
 tools/build.py       compiles src/ and toolbar/ into the two packages and installs them
@@ -140,7 +138,7 @@ tools/make_icons.py  draws the icon set
 tools/make_toolbar.py       builds toolbar/alexandria_tools.rui
 tools/export_standards.py   exports the DM display modes from Rhino into standards/
 tools/make_template.py      makes standards/alexandria_template.3dm, the Rhino template, from the toolbar's own scripts (in Rhino 8)
-tools/release.py     copies the committed packages, the docs and the connectors to the shared folder, run on push by .githooks/pre-push
+tools/release.py     copies the committed packages and the docs to the shared folder, run on push by .githooks/pre-push
 tools/make_site.py   writes the docs site's component reference, prints the overview PDF and runs make_guides.py
 tools/make_guides.py writes the two quick guides from guides/src/: standalone in guides/, and in site/guides/
 tools/make_pdfs.py   prints README, INSTALL, STANDARDS and the quick guides to docs/ as PDFs, for the release

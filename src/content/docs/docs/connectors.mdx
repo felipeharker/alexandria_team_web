@@ -1,16 +1,15 @@
 ---
-title: AI Connectors
-description: The three connectors that let Claude and Grok work in SquareCoil, Rhino and CorelDRAW, and how to get them in each.
+title: Claude Connectors
+description: The three connectors that let Claude work in SquareCoil, Rhino and CorelDRAW. They come with Claude.
 tableOfContents: false
 ---
 
-import { LinkButton, Steps } from '@astrojs/starlight/components';
+import { Steps } from '@astrojs/starlight/components';
 
-{/* Written by hand (user, 2026-11-25), like office-tools.mdx: the three connectors the team installs, for both
-    services. Both get them as Alexandria's plugins, which only start the servers Alexandria Setup puts on the PC; since
-    2.22 the installer writes nothing into Claude's settings. The installer's own detail is install.md's Connectors for
-    Claude and Grok section, which tools/sync.py writes. The connectors are edited in alexandria_management's
-    agent_connectors/, whose README is the map; the Grok links are the team marketplace's. */}
+{/* Written by hand. Claude only (user, 2026-11-30): nothing to install from Rhino, the packages or
+    the hub. The connectors are one plugin, alexandria, on by default in the team's Claude organization; it carries
+    its servers and sets them up on a PC the first time. They are edited in the alexandria_plugins repository,
+    whose README has the detail. */}
 
 | Connector | Reaches | Try |
 |---|---|---|
@@ -18,35 +17,25 @@ import { LinkButton, Steps } from '@astrojs/starlight/components';
 | Rhino/Grasshopper | The open Rhino 8 model and the Grasshopper canvas | *Put every sign face on its own layer.* |
 | CorelDRAW | The open CorelDRAW document | *List the fonts on this page.* |
 
-## On Your PC
+## The First Time
 
 <Steps>
 
-1. **Alexandria Setup** on Rhino's Alexandria Tools tab installs what all three run on your PC. **Install Connectors**, beside it, installs or updates one at a time. No Rhino on the PC: [AI connectors](/wiki/downloads/#ai-connectors) is the same installer.
+1. Open Claude. A window called **Set Up Connectors** opens by itself.
 
 2. Type your own SquareCoil login when it asks, once.
 
-3. Set up before 2.22? Each connector may show twice in Claude. Run **Install Connectors** once, then quit Claude Desktop from its tray icon and open it again.
+3. When it says Done, quit Claude from its tray icon and open it again.
 
 </Steps>
-
-## Claude
-
-Ready. The three are on for every team account, in Claude Desktop and Claude Code, as plugins. Nothing to add.
-
-## Grok
-
-Add each of the three from the team marketplace:
-
-<div class="not-content">
-<LinkButton href="https://cursor.com/grok-bot/link/v1/plugin/add?id=91463383" variant="secondary" target="_blank" rel="noopener">Add CorelDRAW</LinkButton>
-<LinkButton href="https://cursor.com/grok-bot/link/v1/plugin/add?id=91463384" variant="secondary" target="_blank" rel="noopener">Add Rhino/Grasshopper</LinkButton>
-<LinkButton href="https://cursor.com/grok-bot/link/v1/plugin/add?id=91463385" variant="secondary" target="_blank" rel="noopener">Add SquareCoil</LinkButton>
-</div>
 
 ## Good to Know
 
 | | |
 |---|---|
+| Nothing to install | Not from Rhino, not from the hub. The connectors come with Claude |
+| Run it again | **Set Up Connectors**, in `%USERPROFILE%\.alexandria\claude_connectors\source` |
+| New SquareCoil password | Run it again, and it asks |
+| CorelDRAW | Open your document first. Claude never starts CorelDRAW by itself |
 | Names | Connector, MCP and plugin mean the same thing |
 | Something off | Tell Felipe, who opens an issue for it |
