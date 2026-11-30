@@ -7,9 +7,9 @@ tableOfContents: false
 import { Steps } from '@astrojs/starlight/components';
 
 {/* Written by hand. Claude only (user, 2026-11-30): nothing to install from Rhino, the packages or
-    the hub. The connectors are one plugin, alexandria, on by default in the team's Claude organization; it carries
-    its servers and sets them up on a PC the first time. They are edited in the alexandria_plugins repository,
-    whose README has the detail. */}
+    the hub. Each connector is its own plugin (rhino-mcp-platform, coreldraw-live, squarecoil), on by default in the
+    team's Claude organization; a plugin carries its server and sets it up on a PC the first time. They are edited in
+    the alexandria_plugins repository, whose README has the detail. */}
 
 | Connector | Reaches | Try |
 |---|---|---|
@@ -21,11 +21,11 @@ import { Steps } from '@astrojs/starlight/components';
 
 <Steps>
 
-1. Open Claude. A window called **Set Up Connectors** opens by itself.
+1. Open Claude. Each connector opens its own setup window, one after another: **Set Up Rhino Connector**, **Set Up CorelDRAW Connector**, **Set Up SquareCoil Connector**.
 
-2. Type your own SquareCoil login when it asks, once.
+2. Type your own SquareCoil login when SquareCoil's asks, once.
 
-3. When it says Done, quit Claude from its tray icon and open it again.
+3. When they say Done, quit Claude from its tray icon and open it again.
 
 </Steps>
 
@@ -34,8 +34,9 @@ import { Steps } from '@astrojs/starlight/components';
 | | |
 |---|---|
 | Nothing to install | Not from Rhino, not from the hub. The connectors come with Claude |
-| Run it again | **Set Up Connectors**, in `%USERPROFILE%\.alexandria\claude_connectors\source` |
-| New SquareCoil password | Run it again, and it asks |
+| Run one again | Its **Set Up … Connector**, in its folder in `%USERPROFILE%\.alexandria\claude_connectors\source` |
+| New SquareCoil password | Run SquareCoil's again, and it asks |
+| No CorelDRAW on the PC | Its window says so and does nothing |
 | CorelDRAW | Open your document first. Claude never starts CorelDRAW by itself |
 | Names | Connector, MCP and plugin mean the same thing |
 | Something off | Tell Felipe, who opens an issue for it |

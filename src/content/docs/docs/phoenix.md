@@ -85,7 +85,7 @@ Each group's icons have their own colour: orange, green, gold, violet, blue and 
 
 ### Connectors for Claude
 
-Rhino installs no connectors, and the packages carry none. Claude reaches Rhino, CorelDRAW and SquareCoil through Alexandria's plugin, which is on by default in the team's Claude organization, carries the connectors itself and sets up what they need the first time Claude starts on a PC. It is made in [`alexandria_plugins`](https://github.com/felipeharker/alexandria_plugins). [INSTALL.md](/docs/install/#connectors-for-claude) covers the connectors for whoever uses them.
+Rhino installs no connectors, and the packages carry none. Claude reaches Rhino, CorelDRAW and SquareCoil through three Alexandria plugins, one each, on by default in the team's Claude organization. Each carries its connector and sets up what it needs the first time Claude starts on a PC. They are made in [`alexandria_plugins`](https://github.com/felipeharker/alexandria_plugins). [INSTALL.md](/docs/install/#connectors-for-claude) covers the connectors for whoever uses them.
 
 The render settings change V-Ray's environment, sun, camera and image size, and switch the design's own lighting: every V-Ray light but the world light and the sun. The sky is only ever the background: the objects in front of it get a neutral light, so it doesn't tint them. Only lights change: layers, objects and materials stay as you leave them, so show or hide the wall, ground and scale figure yourself. The drawing and render standards behind the buttons are in [STANDARDS.md](/docs/standards/#drawings).
 

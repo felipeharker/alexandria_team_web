@@ -81,7 +81,7 @@ In the Package Manager's **Installed** tab, select the package, click **Uninstal
 
 ## Connectors for Claude
 
-A connector lets Claude work in a program or system: the open Rhino model, the open CorelDRAW document, or Aria's projects in SquareCoil. They come with Claude. Alexandria's plugin is on by default in the team's Claude organization, carries the connectors itself and sets up what they need the first time Claude starts on a PC: a window opens once and asks for your own SquareCoil login. Nothing is installed from Rhino, the Alexandria packages, the office drive or the hub.
+A connector lets Claude work in a program or system: the open Rhino model, the open CorelDRAW document, or Aria's projects in SquareCoil. They come with Claude. Each is its own Alexandria plugin, on by default in the team's Claude organization. A plugin carries its connector and sets up what it needs the first time Claude starts on a PC: its window opens once, and SquareCoil's asks for your own SquareCoil login. Nothing is installed from Rhino, the Alexandria packages, the office drive or the hub.
 
 | Connector | In Claude it's | Sets up on your PC |
 |---|---|---|
@@ -93,7 +93,7 @@ A connector lets Claude work in a program or system: the open Rhino model, the o
 - **CorelDRAW.** Open the document first. Claude never starts CorelDRAW by itself.
 - **SquareCoil.** Everyone signs in with their own SquareCoil login, which goes to Windows Credential Manager, never a file. If your password changes, run `python squarecoil.py login` in `%USERPROFILE%\.alexandria\claude_connectors\squarecoil`.
 - **Something went wrong?** See `install.log` in `%USERPROFILE%\.alexandria\claude_connectors`.
-- **How they work, and how to remove them:** the README of [`alexandria_plugins`](https://github.com/felipeharker/alexandria_plugins), where the plugin is made.
+- **How they work, and how to remove them:** the README of [`alexandria_plugins`](https://github.com/felipeharker/alexandria_plugins), where the three plugins are made.
 
 ## Claude in Rhino
 
