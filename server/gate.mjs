@@ -37,7 +37,7 @@ const PORT = Number(process.env.PORT) || 10000;
 // the Material Estimator and the Material Library. They are served, so the unlisted /shelf page can open them, but
 // no other page, menu, search or guide on the hub names them. To put one back on the site, give it its card and its
 // pages again (README, Off the Site); to stop serving one, take its name out of this list.
-const OFFICE_TOOLS = new Set(['sign-package', 'estimator', 'materials', 'colors', 'site-plan', 'vectorizer', 'grid', 'image-grid', 'braille', 'etch-text', 'photo-elevation', 'sources', 'shared']);
+const OFFICE_TOOLS = new Set(['sign-package', 'estimator', 'materials', 'colors', 'site-plan', 'vectorizer', 'grid', 'image-grid', 'braille', 'etch-text', 'photo-elevation', 'pylon', 'sources', 'shared']);
 const DAY = 24 * 60 * 60 * 1000;
 const SESSION_DAYS = 30;
 const SESSION_COOKIE = 'alexandria_session';
