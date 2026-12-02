@@ -46,7 +46,7 @@ export default defineConfig({
 				'./src/styles/guides.css',
 				'./src/styles/theme.css',
 			],
-			// The sidebar (user, 2026-11-23: "the table of contents is getting very heavy"): sixteen entries, all in view,
+			// The sidebar (user, 2026-11-23: "the table of contents is getting very heavy"): seventeen entries, all in view,
 			// none of them a single tool, file or supplier. An entry is a page, and a page that holds several things lists
 			// them itself: a tool category its tools, Quick Guides every guide, Suppliers the suppliers, Templates the
 			// templates, Documentation the documents, Downloads every file. The pages under those (a guide, a supplier, a
@@ -98,6 +98,8 @@ export default defineConfig({
 				},
 				// Every file there is to download, as tables on one page (user, 2026-11-18).
 				{ label: 'Downloads', slug: 'wiki/downloads', attrs: { class: 'ax-side-section' } },
+				// Every Tally form, as links on one page (user, 2026-12-02).
+				{ label: 'Forms', slug: 'forms', attrs: { class: 'ax-side-section' } },
 			],
 		}),
 	],
