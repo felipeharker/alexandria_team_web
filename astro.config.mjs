@@ -46,10 +46,10 @@ export default defineConfig({
 				'./src/styles/guides.css',
 				'./src/styles/theme.css',
 			],
-			// The sidebar (user, 2026-11-23: "the table of contents is getting very heavy"): seventeen entries, all in view,
+			// The sidebar (user, 2026-11-23: "the table of contents is getting very heavy"): eighteen entries, all in view,
 			// none of them a single tool, file or supplier. An entry is a page, and a page that holds several things lists
 			// them itself: a tool category its tools, Quick Guides every guide, Suppliers the suppliers, Templates the
-			// templates, Documentation the documents, Downloads every file. The pages under those (a guide, a supplier, a
+			// templates, Documentation the documents, Downloads every file, Grok every Grok document. The pages under those (a guide, a supplier, a
 			// template) have no entry of their own: src/routeData.ts highlights the entry of the page that lists them.
 			// Before this there was an entry per tool, twice (Quick Guides and Tools), and one per download.
 			// Not in the sidebar on purpose (user, 2026-11-20): the management pages, src/content/docs/management/, which
@@ -100,6 +100,9 @@ export default defineConfig({
 				{ label: 'Downloads', slug: 'wiki/downloads', attrs: { class: 'ax-side-section' } },
 				// Every Tally form, as links on one page (user, 2026-12-02).
 				{ label: 'Forms', slug: 'forms', attrs: { class: 'ax-side-section' } },
+				// Every Grok document on one page, by kind: guides, policies, standards, bot instructions and forms
+				// (user, 2026-12-05). Its pages (grok/*.mdx) are written by tools/grok_docs.py from alexandria_management.
+				{ label: 'Grok', slug: 'grok', attrs: { class: 'ax-side-section' } },
 			],
 		}),
 	],

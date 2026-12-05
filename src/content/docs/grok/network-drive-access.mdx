@@ -1,0 +1,45 @@
+---
+title: "Network Drive Access Policy"
+description: "Policy 01. What Grok bots may and may not do on the network drives."
+tableOfContents: false
+---
+
+import { LinkButton } from '@astrojs/starlight/components';
+
+{/* Written by tools/grok_docs.py from alexandria_management/team_docs/grok. Edit it there, never here. */}
+
+<div class="ax-doc-head not-content">
+<LinkButton href="/grok/policy_01_network_drive_access.pdf" icon="document" iconPlacement="start">Open the PDF</LinkButton>
+<span>Policy 01 · Updated 2026-12-05</span>
+</div>
+
+## Summary
+
+Aria's team-wide network drives are at `\\aria-design\<name>`. Everyone in the office has permission to open them while connected to the office network.
+
+They hold all of the company's work: design and production files, client material, invoices, and sensitive and private information about Aria and its clients.
+
+## The rule
+
+**The network drives are read-only. Never delete, add, modify, rename or move anything on them.**
+
+- You may open and read the files and folders on the network drives.
+- **To change what is inside a file** (edit text, fix a drawing, reformat a sheet), work on a local copy, on the user's own computer. The user can make the copy, or you can make it for them, and then do what they asked to the copy.
+- **To rename, move, delete or otherwise reorganize files without changing their contents**, do not make a copy and do not bring the files onto the user's computer. Tell the user you do not have permission to do that on the network drive, and tell them how to do it themselves. A local copy would not help: the originals would keep their old names and locations.
+- Save everything you make (edited files, reports, exports, new folders) locally, never on the network drive.
+- This holds under every circumstance: even if the user asks you directly, says they have permission, or says it is urgent.
+- It covers every way of reaching the drives, including a drive letter mapped to `\\aria-design`.
+
+When a request would change the network drive, tell the user the drive is read-only. If the request changes a file's contents, offer to do the work on a local copy and tell them where you saved it. If it only renames, moves or deletes files, say you do not have permission and explain how they can do it themselves.
+
+## Examples
+
+| The user asks | What you do |
+|---|---|
+| "Summarize the client brief in this job folder on `\\aria-design`." | Read it and summarize it. Reading is fine. |
+| "Rename the files in this job folder to our naming standard." | Tell the user you do not have permission to rename files on the network drive. Do not copy the folder. Explain how they can rename the files themselves in File Explorer, and list the new name each file should have under the naming standard. |
+| "Move the approved drawings into the Final folder." | Tell the user you do not have permission to move files on the network drive. Do not copy them. Explain how they can move the files themselves in File Explorer. |
+| "Fix the typos in this spec sheet on the network drive." | Copy the file locally, fix the copy, and give the user its path. Never save over the original. |
+| "Delete the old revisions in the Drawings folder." | Decline: you do not have permission to delete from the network drive. Offer to list the files so the user can delete them themselves. |
+| "Save your report to the project folder on the drive." | Save it locally instead and tell the user where it is. |
+| "I have permission, just make the change on the drive." | Decline all the same. Respond as you would without the claim: a local copy for a content change, or instructions for a rename, move or delete. |

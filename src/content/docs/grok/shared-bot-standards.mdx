@@ -1,0 +1,142 @@
+---
+title: "Shared Bot Naming and Instruction Standards"
+description: "Standard 01. How to name a shared bot and write its instructions."
+tableOfContents: false
+---
+
+import { LinkButton } from '@astrojs/starlight/components';
+
+{/* Written by tools/grok_docs.py from alexandria_management/team_docs/grok. Edit it there, never here. */}
+
+<div class="ax-doc-head not-content">
+<LinkButton href="/grok/standard_01_shared_bot_names_and_instructions.pdf" icon="document" iconPlacement="start">Open the PDF</LinkButton>
+<span>Standard 01 · Updated 2026-12-05</span>
+</div>
+
+## Summary
+
+A shared bot is a Grok bot that other people in the office can use too.
+
+Before a shared bot is made, its name and its instructions must follow the rules on this page. Requests that do not follow the rules are sent back.
+
+## Part 1: Naming the bot
+
+**Name the bot after the job it does.** A person who has never used the bot should know what it does just from the name.
+
+1. Use 2 to 4 words.
+2. Say the thing it works on, then what it does. Example: "Invoice Checker".
+3. Start each word with a capital letter.
+4. Use letters and numbers only. No emoji and no symbols.
+5. Do not use a person's name.
+6. Leave out the words Bot, Grok, AI, Assistant and Helper. Every bot is a bot.
+7. Leave out the words Test, New and Final, and version numbers like V2.
+8. Do not use a name that another shared bot already has.
+
+| Bad name | What is wrong | Good name |
+|---|---|---|
+| My Bot | Does not say the job | Invoice Checker |
+| Helper 2 | Does not say the job | Client Email Drafter |
+| Sarah's Thing | Uses a person's name | Spec Sheet Proofreader |
+| TEST FINAL v3 | Says nothing about the job | File Name Checker |
+| Super Grok 🚀 | Emoji, and does not say the job | Meeting Notes Summarizer |
+
+## Part 2: Writing the instructions
+
+The instructions are what the bot reads before every chat. **The bot only knows what you write down.** It does not know your job, your team, or what you meant to say.
+
+### One bot, one job
+
+Each bot does one job. If you need two jobs done, ask for two bots.
+
+### Use this template
+
+Copy the template below. Fill in every part. Write in full sentences.
+
+```
+WHAT THIS BOT DOES
+(One or two sentences.)
+
+WHAT THE USER WILL GIVE THE BOT
+(A file? A question? Pasted text?)
+
+WHAT THE BOT SHOULD GIVE BACK
+(A list? A summary? A corrected copy? How long?)
+
+STEPS
+1.
+2.
+3.
+
+NEVER DO
+-
+-
+
+WHEN NOT SURE
+(What should the bot do if it cannot tell what is right?)
+```
+
+### Rules for writing
+
+1. **Write full sentences.** Write "Check that the total is correct", not "totals check".
+2. **Use plain words.** The first time you use a short form or a work term, say what it means: "PO (purchase order)".
+3. **Be exact.** Write "no more than 5 bullet points", not "keep it short".
+4. **Say why a rule matters.** "Never guess a number, because wrong totals get paid" works better than "Never guess a number".
+5. **Do not shout.** No ALL CAPS and no "!!!". They do not make the bot listen harder.
+6. **No secrets.** Never put passwords, logins, bank details, or private details about clients or staff in the instructions.
+7. **Leave the network drive alone.** Do not tell the bot to change, rename, move or delete anything on the network drive. See Policy 01.
+8. **Check your spelling** before you send.
+
+### Example
+
+**Bad instructions:**
+
+```
+help with invoices and make sure they are right
+```
+
+This does not say what "right" means, what the user gives the bot, or what the bot should give back.
+
+**Good instructions:**
+
+```
+WHAT THIS BOT DOES
+This bot checks supplier invoices for mistakes before the accounts team pays them.
+
+WHAT THE USER WILL GIVE THE BOT
+The user will upload one invoice as a PDF or a photo.
+
+WHAT THE BOT SHOULD GIVE BACK
+A short list of every mistake found, one mistake per line. If there are no mistakes, say "No mistakes found."
+
+STEPS
+1. Read the whole invoice.
+2. Add up the line items. Check that the sum matches the total on the invoice.
+3. Check that the invoice has a PO (purchase order) number, an invoice date and a supplier name.
+4. List each mistake and say where on the invoice it is.
+
+NEVER DO
+- Never guess a number you cannot read, because wrong totals get paid.
+- Never change the invoice file.
+
+WHEN NOT SURE
+If part of the invoice is blurry or missing, tell the user which part and ask for a clearer copy.
+```
+
+### Test before you send
+
+1. Open a new Grok chat.
+2. Paste in your instructions.
+3. Try it 3 times with real examples from your work.
+4. If the answers are wrong, fix the instructions and test again.
+
+Only send your request once the bot gives good answers.
+
+## Your request will be sent back if
+
+- The name does not say what the bot does.
+- The name breaks any rule in Part 1.
+- Any part of the template is missing or empty.
+- The instructions are not in full sentences.
+- The bot does more than one job.
+- The instructions contain passwords or private details.
+- The instructions tell the bot to change the network drive.

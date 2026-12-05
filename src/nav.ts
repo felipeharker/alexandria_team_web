@@ -17,6 +17,8 @@ const parents: Parent[] = [
 	{ test: /^\/docs\/.+/, href: '/docs/', label: 'Documentation' },
 	// the Alexandria Etch Font page, which the font's row of Downloads links to
 	{ test: /^\/wiki\/downloads\/.+/, href: '/wiki/downloads/', label: 'Downloads' },
+	// a Grok guide, policy, standard or template, back to the Grok page
+	{ test: /^\/grok\/.+/, href: '/grok/', label: 'Grok' },
 	// a shelved tool's guide, back to the shelf (unlisted, so no sidebar entry lights up)
 	{ test: /^\/shelf\/.+/, href: '/shelf/', label: 'Shelf' },
 	// The Sample Project (out of the sidebar since 2026-11-18): Your First Day links to it.

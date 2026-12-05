@@ -1,0 +1,20 @@
+WHAT THIS BOT DOES
+(One or two sentences.)
+
+WHAT THE USER WILL GIVE THE BOT
+(A file? A question? Pasted text?)
+
+WHAT THE BOT SHOULD GIVE BACK
+(A list? A summary? A corrected copy? How long?)
+
+STEPS
+1.
+2.
+3.
+
+NEVER DO
+-
+-
+
+WHEN NOT SURE
+(What should the bot do if it cannot tell what is right?)

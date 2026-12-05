@@ -1,0 +1,40 @@
+---
+title: Grok
+description: "Everything for using Grok at the office: the guides, the policies, the standards, the bot instructions and the forms."
+tableOfContents: false
+---
+
+{/* The page the sidebar's Grok entry opens (user, 2026-12-05): every Grok document, by kind. The documents are kept
+    in alexandria_management/team_docs/grok; tools/grok_docs.py brings each one's page and files here. A new document
+    is an entry in that script's DOCS and a row below. A form is its Tally share link, and goes on Forms too. */}
+
+export const groups = [
+	['User Guides', [
+		['/grok/shared-bots/', 'Shared Bots', 'Share your bot with the team · add a team bot to your list', 'Guide'],
+		['/grok/usage-limits/', 'Make Your Grok Week Last', 'Use less of your weekly usage', 'Guide'],
+	]],
+	['Policies', [
+		['/grok/network-drive-access/', 'Network Drive Access', 'What a bot may and may not do on the network drives', 'Policy 01'],
+	]],
+	['Standards', [
+		['/grok/shared-bot-standards/', 'Shared Bot Naming and Instructions', 'How to name a shared bot and write its instructions', 'Standard 01'],
+	]],
+	['Bot Instructions', [
+		['/grok/instruction-template/', 'Shared Bot Instruction Template', 'The six parts, blank · copy and fill in', 'Template'],
+	]],
+	['Forms', [
+		['https://tally.so/r/DqdLBq', 'Shared Bot Request', 'Ask for a new shared bot', 'tally.so'],
+		['https://tally.so/r/zED0WM', 'Bug and Issue Report', 'Report a problem with Grok · ask for help', 'tally.so'],
+	]],
+];
+
+{groups.map(([name, rows]) => (
+	<section class="ax-section not-content">
+		<header><h2>{name}</h2></header>
+		<ul class="ax-links">
+			{rows.map(([href, title, what, tag]) => (
+				<li><a href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}><b>{title}</b><small>{what}</small><span class="host">{tag}</span></a></li>
+			))}
+		</ul>
+	</section>
+))}

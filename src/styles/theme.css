@@ -1454,6 +1454,40 @@ h1#_top,
 	color: var(--sl-color-gray-4);
 }
 
+/* a Grok document's page (tools/grok_docs.py): a policy or standard leads with its PDF button and, beside it, its
+   number and date as a label; a picture guide is its one page, shown whole, which opens the PDF */
+.ax-doc-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1rem;
+}
+.ax-doc-head span {
+	font-family: var(--sl-font-mono);
+	font-size: 0.6875rem;
+	font-weight: 500;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--sl-color-gray-3);
+}
+.ax-doc-page {
+	display: block;
+	max-width: 46rem;
+	margin-top: 1.25rem;
+}
+.ax-doc-page img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border: 1px solid var(--ax-rule);
+	border-radius: var(--ax-radius);
+	transition: border-color 0.15s;
+}
+.ax-doc-page:hover img,
+.ax-doc-page:focus-visible img {
+	border-color: var(--sl-color-gray-4);
+}
+
 /* a sign type on the Typical Signage Types page (SignType.astro): its render beside its detail drawing */
 .ax-sign {
 	display: grid;
