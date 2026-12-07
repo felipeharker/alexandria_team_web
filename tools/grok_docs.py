@@ -5,10 +5,10 @@
 Run it after a Grok document is added or changed. It reads team_docs/grok in the
 alexandria_management repo beside this one (or ALEXANDRIA_MANAGEMENT) and writes:
 
-- public/grok/: each document's PDF, the picture guides' PNGs and the instruction template.
+- public/grok/: each document's PDF, the picture guides' PNGs, the presentation's PDF and the instruction template.
 - src/content/docs/grok/*.mdx, all but index.mdx: one page per document. A policy or a
   standard is its Markdown as a hub page; a guide is its picture; the template is its text
-  to copy. Edit them in alexandria_management, never here.
+  to copy. A presentation is its PDF only, with no page. Edit them in alexandria_management, never here.
 
 The Grok page itself, src/content/docs/grok/index.mdx, is written by hand: a new document
 is a row there, and an entry in DOCS below.
@@ -38,6 +38,8 @@ DOCS = [
 	('guide', 'usage-limits', 'guides/grok_usage_limits/grok_usage_limits',
 		'How to make your weekly Grok usage last.',
 		'Make your Grok week last: the rules for using less of your weekly Grok usage, with good and bad examples.'),
+	('presentation', 'grok-at-aria', 'presentations/grok_at_aria',
+		'The slides from the Grok users meeting, December 2026.', ''),
 	('document', 'network-drive-access', 'policies/policy_01_network_drive_access',
 		'Policy 01. What Grok bots may and may not do on the network drives.', ''),
 	('document', 'shared-bot-standards', 'standards/standard_01_shared_bot_names_and_instructions',
@@ -88,6 +90,9 @@ def main():
 	for kind, slug, source, description, alt in DOCS:
 		path = os.path.join(SOURCE, *source.split('/'))
 		name = os.path.basename(source)
+		if kind == 'presentation':  # its PDF only, linked straight from the Grok page and Downloads: no page of its own
+			shutil.copyfile(path + '.pdf', os.path.join(PUBLIC, name + '.pdf'))
+			continue
 		if kind == 'template':
 			shutil.copyfile(path + '.txt', os.path.join(PUBLIC, name + '.txt'))
 			text = open(path + '.txt', encoding='utf-8').read().strip()
@@ -118,7 +123,7 @@ def main():
 			front(title, description), BUTTON, '', NOTE, '',
 			'<div class="ax-doc-head not-content">', button, '<span>%s</span>' % escape(label), '</div>', '', body(rest)]))
 		print('  %s: %s' % (slug, label))
-	print('Wrote %d pages to src/content/docs/grok and their files to public/grok.' % len(DOCS))
+	print('Wrote %d pages to src/content/docs/grok and their files to public/grok.' % sum(kind != 'presentation' for kind, *_ in DOCS))
 
 
 if __name__ == '__main__':
