@@ -2,7 +2,7 @@
 
     python tools/grok_docs.py
 
-Run it after a Grok document is added or changed. It reads team_docs/grok in the
+Run it after a Grok document is added or changed. It reads user_docs/grok in the
 alexandria_management repo beside this one (or ALEXANDRIA_MANAGEMENT) and writes:
 
 - public/grok/: each document's PDF, the picture guides' PNGs, the presentation's PDF and the instruction template.
@@ -13,7 +13,7 @@ alexandria_management repo beside this one (or ALEXANDRIA_MANAGEMENT) and writes
 The Grok page itself, src/content/docs/grok/index.mdx, is written by hand: a new document
 is a row there, and an entry in DOCS below.
 
-Only team_docs/grok is read. Nothing from alexandria_management's forms/ (the responses hold
+Only user_docs/grok is read. Nothing from alexandria_management's forms/ (the responses hold
 names) or its other folders comes here: this repository is public.
 """
 import os
@@ -25,11 +25,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 HUB = os.path.dirname(HERE)
 SOURCE = os.path.join(
 	os.environ.get('ALEXANDRIA_MANAGEMENT') or os.path.join(os.path.dirname(HUB), 'alexandria_management'),
-	'team_docs', 'grok')
+	'user_docs', 'grok')
 PUBLIC = os.path.join(HUB, 'public', 'grok')
 PAGES = os.path.join(HUB, 'src', 'content', 'docs', 'grok')
 
-# kind, the page's address under /grok/, the source under team_docs/grok (no extension), the page's description,
+# kind, the page's address under /grok/, the source under user_docs/grok (no extension), the page's description,
 # and for a guide, what its picture shows (for a screen reader and the search)
 DOCS = [
 	('guide', 'shared-bots', 'guides/grok_shared_bots/grok_shared_bots',
@@ -48,7 +48,7 @@ DOCS = [
 		'The six parts of a shared bot’s instructions, blank, to copy and fill in.', ''),
 ]
 
-NOTE = '{/* Written by tools/grok_docs.py from alexandria_management/team_docs/grok. Edit it there, never here. */}'
+NOTE = '{/* Written by tools/grok_docs.py from alexandria_management/user_docs/grok. Edit it there, never here. */}'
 BUTTON = "import { LinkButton } from '@astrojs/starlight/components';"
 
 
