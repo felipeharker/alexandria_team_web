@@ -6,7 +6,7 @@
 //   work.csv      Alexandria · Design Projects (Project 17): a job's sub-issues are its rows of work
 //   roadmap.csv   Alexandria · Development Roadmap (Project 14): one row per issue, Parent from its parent issue
 //
-// BOARDS_TOKEN (set on Render, never here) is a classic token with read:project and repo: GitHub has no fine-grained
+// BOARDS_TOKEN (a secret on the Worker in Cloudflare, never here) is a classic token with read:project and repo: GitHub has no fine-grained
 // token for a user's projects, and the issues are in the private alexandria_management. A board is fetched at most
 // once every two minutes; if GitHub fails, the last good copy is served.
 

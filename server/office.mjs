@@ -2,7 +2,7 @@
 // serves them itself and the alexandria-office site's own address can be switched off.
 //
 // alexandria_office is private, so this reads it with GITHUB_TOKEN, a fine-grained token limited to that repo with
-// Contents: read-only, set in the service's Environment on Render (never in this repository). The newest commit on
+// Contents: read-only, a secret on the Worker in Cloudflare (never in this repository). The newest commit on
 // main and its files come from GitHub's API, into office/<commit>/. The build runs `node server/office.mjs` once,
 // so a deploy starts with the tools in place; the running gate then checks every two minutes, so a push to
 // alexandria_office shows up here without a hub deploy. If GitHub can't be reached, the last copy stays.

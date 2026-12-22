@@ -12,10 +12,10 @@ import ArchitectureDiagram from '../../../components/ArchitectureDiagram.astro';
 <ArchitectureDiagram />
 
 <ol class="ax-arch-keys">
-<li><b>The domain and the sign-in.</b> Porkbun's DNS points alexdesignlab.org at alexandria-gate on Render, which shows its sign-in page to anyone not signed in. A sign-in lasts 30 days on that browser.</li>
+<li><b>The domain and the sign-in.</b> Cloudflare's DNS points alexdesignlab.org at alexandria-gate, a Worker and its container on Cloudflare, which shows its sign-in page to anyone not signed in. A sign-in lasts 30 days on that browser.</li>
 <li><b>The office tools.</b> The gate fetches alexandria_office's <code>public/</code> folder itself, with a read-only GitHub key, and serves /colors (with /colors/library), /site-plan, /vectorizer, /grid, /image-grid, /braille, /etch-text and /photo-elevation beside the hub's pages. A push there shows up within two minutes, with no build step.</li>
 <li><b>Map data.</b> The Site Plan reads map tiles from OpenFreeMap and addresses from Nominatim, straight from the browser.</li>
-<li><b>The hub deploys.</b> Pushing alexandria_team_web's main branch makes Render rebuild the hub and restart the gate, from its <code>render.yaml</code> Blueprint.</li>
+<li><b>The hub deploys.</b> Pushing alexandria_team_web's main branch makes Cloudflare rebuild the hub and restart the gate, from its <code>wrangler.jsonc</code> and <code>Dockerfile</code>.</li>
 <li><b>CSV templates.</b> <code>tools/sync.py</code> copies the Color Matcher's template into the hub.</li>
 <li><b>Sample project.</b> <code>web/make_web.py</code> renders the newest design package's pages; <code>tools/sync.py</code> copies them, the renders and the PDF into the hub.</li>
 <li><b>Docs and guides.</b> <code>tools/sync.py</code> copies README, INSTALL and STANDARDS, the Rhino and Grasshopper quick guides, the parameters template and the sign detail drawings (for the Wiki's <a href="/wiki/signage-types/">Typical Signage Types</a>) from alexandria_phoenix. What's New is written by hand in the hub, one file per update in <code>src/content/updates/</code>.</li>
@@ -32,7 +32,7 @@ Pushing a repository updates what it deploys straight away. What the hub copies 
 | When You Change | It Reaches alexdesignlab.org |
 |---|---|
 | An office tool, in alexandria_office | On its own: push, and the gate picks it up within two minutes. Three things don't follow: its quick guide and its What's New entry, written in alexandria_team_web, and the hub's copy of its CSV template, which `tools/sync.py` copies. |
-| A hub page, in alexandria_team_web | On its own: push, and Render rebuilds the hub in a few minutes. |
+| A hub page, in alexandria_team_web | On its own: push, and Cloudflare rebuilds the hub in a few minutes. |
 | The Rhino or Grasshopper tools, in alexandria_phoenix | Rhino gets the release on its own, through the shared folder. The hub doesn't: run `python tools/sync.py --publish` in alexandria_team_web for the docs, quick guides, the version and the zip, add a What's New entry in `src/content/updates/`, then commit and push. |
 | The sample project | Run `python web/make_web.py` in the project, then `python tools/sync.py` in alexandria_team_web, then commit and push. |
 | The sign detail library, `standards/sign_details.3dm` | Open it in Rhino 8 and run alexandria_phoenix's `tools/make_details.py`, then `python tools/sync.py` in alexandria_team_web, then commit and push. A new sign type also needs its letter A in the hub's `tools/sign_types/render.html` and `make_model.py`, and a section on the page; `python tools/render_signs.py` renders it. |
@@ -45,17 +45,18 @@ Pushing a repository updates what it deploys straight away. What the hub copies 
 |---|---|---|
 | alexandria_phoenix (private) | The Alexandria Rhino tools and Grasshopper components, their build, docs, standards and quick guides | The shared packages folder, for Rhino; the hub, through `tools/sync.py` |
 | alexandria_office (private) | The Color Matcher, Color Library, Site Plan, Vectorizer, Parametric Grid, Image Grid, Braille Lettering Designer, Etch Text and Photo Elevation, with the paint formula sheets and the Site Plan's map style | The gate, which fetches it every two minutes |
-| alexandria_team_web (public) | The hub: every page here, the office tools' quick guides, and `tools/sync.py` | Render's alexandria-gate web service, at alexdesignlab.org |
+| alexandria_team_web (public) | The hub: every page here, the office tools' quick guides, and `tools/sync.py` | Cloudflare's alexandria-gate Worker and container, at alexdesignlab.org |
 | alexandria_sample_project (private) | The Alexandria Design Lab, a test project made with the tools, and its `web/` previews | The hub's [Sample Project](/sample-project/) page, through `tools/sync.py` |
 
 ## Online
 
 | Where | What It Is |
 |---|---|
-| alexdesignlab.org | The hub and the office tools, served by Render's alexandria-gate web service (Starter, always on) to the usernames and passcodes in its `HUB_USERS` setting. Kept out of search engines. |
+| alexdesignlab.org | The hub and the office tools, served by Cloudflare's alexandria-gate Worker and its container (asleep after an hour with no visit, awake again in a few seconds) to the usernames and passcodes in its `HUB_USERS` setting. Kept out of search engines. On Render until 2026-12-22. |
 | /colors, /colors/library, /site-plan, /vectorizer, /grid, /image-grid, /braille, /etch-text, /photo-elevation | The office tools, from alexandria_office, served by the gate. |
 | GitHub release | The current packages as one zip, on the public alexandria_team_web repository. |
-| Porkbun | The domain alexdesignlab.org and its DNS. |
+| Porkbun | The domain alexdesignlab.org's registration. |
+| Cloudflare | The domain's DNS, and the Worker and container that run the gate. |
 | OpenFreeMap, Nominatim | Free map tiles and address search for the Site Plan, from OpenStreetMap data. No account or key. |
 | Shared packages folder | Not online: it's on the office network. Rhino's Package Manager installs from it. |
-| Render's alexandria-phoenix | The older Phoenix docs site, built by alexandria_phoenix's own tools. Left as it is for now. |
+| Cloudflare's alexandria-phoenix | The older Phoenix docs site, built by alexandria_phoenix's own tools. Left as it is for now. |

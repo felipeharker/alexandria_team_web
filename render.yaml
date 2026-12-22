@@ -1,3 +1,8 @@
+# NOT WHERE THE HUB RUNS ANY MORE. Since 2026-12-22 alexdesignlab.org is served by Cloudflare (wrangler.jsonc,
+# README, On Cloudflare), and its DNS is at Cloudflare, not Porkbun. The Render service this file describes still
+# exists, at its onrender.com address and behind the same sign-in, until the Render account is closed; this file
+# goes when it does. What follows is how it was set up.
+#
 # Render Blueprint for the Alexandria hub: one web service, alexandria-gate, in the Harker-Hub workspace, built
 # from this repository's main branch and served at alexdesignlab.org (Render redirects www to it). At Porkbun,
 # alexdesignlab.org is an ALIAS and www a CNAME to alexandria-gate.onrender.com, which is gated the same way.
