@@ -4,6 +4,7 @@
 // It answers everyone else itself, so bots don't keep the container awake.
 // wrangler.jsonc, at the root, sets it up.
 import { DurableObject } from 'cloudflare:workers';
+import icon from '../public/favicon.svg';
 import { HUB_HEADERS, SESSION_COOKIE, nextAddress, page, signInAddress, signInPage } from '../server/signin-page.mjs';
 
 // The port the gate listens on inside the container.
@@ -124,8 +125,14 @@ function withoutGate(request) {
   }
   const cookies = (request.headers.get('cookie') || '').split(';').map((part) => part.split('=')[0].trim());
   if (cookies.includes(SESSION_COOKIE)) return null;
-  if (['/healthz', '/signout', '/favicon.svg'].includes(url.pathname)) return null;
+  if (['/healthz', '/signout'].includes(url.pathname)) return null;
   const reading = request.method === 'GET' || request.method === 'HEAD';
+  // The sign-in page's icon, which bots that run a real browser load too.
+  if (url.pathname === '/favicon.svg' && reading) {
+    return new Response(request.method === 'HEAD' ? null : icon, {
+      headers: { ...HUB_HEADERS, 'content-type': 'image/svg+xml', 'cache-control': 'public, max-age=86400' },
+    });
+  }
   if (url.pathname === '/signin') {
     if (!reading) return null;
     const out = url.searchParams.has('out');
