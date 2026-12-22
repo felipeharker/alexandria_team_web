@@ -1,14 +1,15 @@
-// The Alexandria hub behind a sign-in. Render runs this as the alexandria-gate web service (render.yaml), at
-// alexdesignlab.org: it serves the built hub (dist/) and the office tools (office.mjs) to the people in HUB_USERS,
-// and only its sign-in page to anyone else.
+// The Alexandria hub behind a sign-in. Cloudflare runs this in the alexandria-gate Worker's container (wrangler.jsonc,
+// Dockerfile), at alexdesignlab.org; until 2026-12-22 Render ran it as a web service (render.yaml). It serves the
+// built hub (dist/) and the office tools (office.mjs) to the people in HUB_USERS, and only its sign-in page to
+// anyone else.
 //
-// HUB_USERS is set in the service's Environment on Render, never in this repository: one username:passcode pair
+// HUB_USERS is a secret on the Worker in Cloudflare, never in this repository: one username:passcode pair
 // per person, separated by commas, such as `ana:Character_1900, ben:Character_2000`. Usernames ignore case,
-// passcodes don't. To add or remove someone, edit it there and save; the service restarts with the new list.
+// passcodes don't. To add or remove someone, edit it there and deploy; the gate restarts with the new list.
 //
 // Signing in at /signin keeps a person signed in on that browser for 30 days, renewed as they use the site, and
-// /signout ends it. The sign-in is a signed cookie whose key comes from SESSION_SECRET (Render makes one, see
-// render.yaml) and the person's passcode, so changing someone's passcode or taking them out of HUB_USERS signs them
+// /signout ends it. The sign-in is a signed cookie whose key comes from SESSION_SECRET (a secret on the
+// Worker too) and the person's passcode, so changing someone's passcode or taking them out of HUB_USERS signs them
 // out everywhere. After 10 wrong tries in 15 minutes from one address, that address waits out the 15 minutes.
 //
 // Addresses work as they did on the static site: the hub's pages first, then the office tools (/colors,
