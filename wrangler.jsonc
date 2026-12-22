@@ -1,0 +1,31 @@
+// The gate on Cloudflare: a Worker (cloudflare/worker.js) in front of one
+// container that runs server/gate.mjs unchanged (Dockerfile). Workers Builds
+// deploys it from this repository's main branch on every push: it runs
+// `npx wrangler deploy`, which builds the image and reads this file.
+{
+  "name": "alexandria-gate",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-03",
+  // The settings made in Cloudflare's dashboard stay through a deploy.
+  "keep_vars": true,
+  "observability": { "enabled": true },
+  // The id of the deploy that is live, so the Worker can tell when the
+  // running container is from an older one.
+  "version_metadata": { "binding": "VERSION" },
+  "containers": [
+    {
+      "class_name": "Gate",
+      // The Worker starts and stops the container itself.
+      "scheduling_policy": "durable_object",
+      "images": {
+        "app": { "dockerfile": "./Dockerfile", "build_context": "." }
+      }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "GATE", "class_name": "Gate" }]
+  },
+  "exports": {
+    "Gate": { "type": "durable-object", "storage": "sqlite" }
+  }
+}
