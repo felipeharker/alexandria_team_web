@@ -1,0 +1,15 @@
+# Kept out of the image's build context (see Dockerfile).
+.git
+node_modules
+dist
+.astro
+office
+release
+tools
+cloudflare
+wrangler.jsonc
+.wrangler
+render.yaml
+.env
+.env.*
+*.md

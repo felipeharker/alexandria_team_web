@@ -26,3 +26,6 @@ release/
 
 # the office tools the gate downloads from alexandria_office (server/office.mjs)
 office/
+
+# Wrangler's working folder
+.wrangler/
