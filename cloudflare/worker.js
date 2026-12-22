@@ -1,7 +1,10 @@
 // The Worker in front of the gate on Cloudflare. The gate (server/gate.mjs)
 // runs unchanged in a container (../Dockerfile). This starts it when it is
-// asleep and passes it every request. wrangler.jsonc, at the root, sets it up.
+// asleep and passes it the requests of people who are signed in or signing in.
+// It answers everyone else itself, so bots don't keep the container awake.
+// wrangler.jsonc, at the root, sets it up.
 import { DurableObject } from 'cloudflare:workers';
+import { HUB_HEADERS, SESSION_COOKIE, nextAddress, page, signInAddress, signInPage } from '../server/signin-page.mjs';
 
 // The port the gate listens on inside the container.
 const PORT = 8080;
@@ -103,10 +106,43 @@ export class Gate extends DurableObject {
   }
 }
 
+const html = (request, status, text) =>
+  new Response(request.method === 'HEAD' ? null : text, {
+    status,
+    headers: { ...HUB_HEADERS, 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' },
+  });
+
+// The answer for a visitor with no sign-in cookie, as the gate would give it,
+// or null when it takes the gate. Whether a cookie is good is for the gate
+// alone to say: nothing behind the sign-in is ever sent from here.
+function withoutGate(request) {
+  const url = new URL(request.url);
+  // Cloudflare asks for this every few minutes on behalf of Render, which had
+  // this address before. It is not Render's any more, so there is nothing here.
+  if (url.pathname.startsWith('/.well-known/cf-custom-hostname-challenge/')) {
+    return new Response('Not found\n', { status: 404 });
+  }
+  const cookies = (request.headers.get('cookie') || '').split(';').map((part) => part.split('=')[0].trim());
+  if (cookies.includes(SESSION_COOKIE)) return null;
+  if (['/healthz', '/signout', '/favicon.svg'].includes(url.pathname)) return null;
+  const reading = request.method === 'GET' || request.method === 'HEAD';
+  if (url.pathname === '/signin') {
+    if (!reading) return null;
+    const out = url.searchParams.has('out');
+    const next = nextAddress(url.searchParams.get('next'));
+    return html(request, 200, signInPage({ next, message: out ? 'You’re signed out.' : '', plain: out }));
+  }
+  if (!reading) return html(request, 401, page('Sign In First', '<h1>Sign In First</h1><p>Sign in to use this site.</p>'));
+  return new Response(null, {
+    status: 303,
+    headers: { ...HUB_HEADERS, location: signInAddress(url), 'cache-control': 'no-store' },
+  });
+}
+
 export default {
   // One container serves everyone: the gate counts wrong sign-in tries in
   // its own memory.
   fetch(request, env) {
-    return env.GATE.getByName('main').fetch(request);
+    return withoutGate(request) ?? env.GATE.getByName('main').fetch(request);
   },
 };
