@@ -12,7 +12,7 @@ const PORT = 8080;
 // The container stops after this long with no request, and the next visit
 // starts it again in a few seconds. It keeps nothing: sign-ins are cookies,
 // and the office tools are fetched again at every start.
-const SLEEP_AFTER_MS = 60 * 60 * 1000;
+const SLEEP_AFTER_MS = 15 * 60 * 1000;
 // The gate's settings (README.md, Sign-in). They are set as secrets on the
 // Worker in Cloudflare (Settings, Variables and Secrets), never here.
 const SETTINGS = ['HUB_USERS', 'SESSION_SECRET', 'GITHUB_TOKEN', 'BOARDS_TOKEN', 'OFFICE_REPO'];
