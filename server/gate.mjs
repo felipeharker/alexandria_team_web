@@ -29,6 +29,7 @@ import { promisify } from 'node:util';
 import { brotliCompress, constants as zlib, gzip } from 'node:zlib';
 import { boardCsv } from './boards.mjs';
 import { office, startOfficeSync } from './office.mjs';
+import { HUB_HEADERS, SESSION_COOKIE, nextAddress, page, signInAddress, signInPage } from './signin-page.mjs';
 
 const HUB = fileURLToPath(new URL('../dist', import.meta.url));
 const PORT = Number(process.env.PORT) || 10000;
@@ -42,15 +43,8 @@ const PORT = Number(process.env.PORT) || 10000;
 const OFFICE_TOOLS = new Set(['sign-package', 'estimator', 'materials', 'colors', 'site-plan', 'vectorizer', 'grid', 'image-grid', 'braille', 'etch-text', 'photo-elevation', 'pylon', 'pylon_adv', 'index_new', 'ada-sign', 'wall-sign', 'sources', 'shared']);
 const DAY = 24 * 60 * 60 * 1000;
 const SESSION_DAYS = 30;
-const SESSION_COOKIE = 'alexandria_session';
 const MAX_TRIES = 10;
 const TRY_WINDOW = 15 * 60 * 1000;
-
-const HUB_HEADERS = {
-	'X-Robots-Tag': 'noindex, nofollow',
-	'X-Content-Type-Options': 'nosniff',
-	'Referrer-Policy': 'same-origin',
-};
 
 const TYPES = {
 	'.html': 'text/html; charset=utf-8',
@@ -152,13 +146,6 @@ setInterval(() => {
 	for (const [address, t] of tries) if (Date.now() - t.since >= TRY_WINDOW) tries.delete(address);
 }, TRY_WINDOW).unref();
 
-// Where to go after signing in: an address on this site, never another site's, never the sign-in itself.
-function nextAddress(value) {
-	const next = String(value || '');
-	if (!next.startsWith('/') || next.startsWith('//') || next.startsWith('/\\') || next.length > 2000) return '/';
-	return /^\/sign(in|out)\b/.test(next) ? '/' : next;
-}
-
 // --- finding a file ---
 
 // A file under root for the address: the file itself, a folder's index.html (for an address ending in /),
@@ -233,56 +220,6 @@ async function sendFile(req, res, { file, info, headers }, status = 200) {
 	createReadStream(file).on('error', () => res.destroy()).pipe(res);
 }
 
-const escape = (text) =>
-	String(text).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-
-// The hub's colours (src/styles/theme.css): greys, and its one blue for the button.
-const STYLE = `
-	:root { color-scheme: dark; --bg: #131619; --panel: #1b1f24; --ink: #e7eaee; --soft: #9aa3ae; --rule: #2b3036;
-		--field: #131619; --button: #6fb1f0; --button-ink: #131619; --error: #ff8b85; }
-	:root[data-theme='light'] { color-scheme: light; --bg: #f6f7f9; --panel: #ffffff; --ink: #1b1f24;
-		--soft: #5d6570; --rule: #e2e5e9; --field: #ffffff; --button: #1d5fa8; --button-ink: #ffffff; --error: #b42318; }
-	* { box-sizing: border-box; }
-	body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px; background: var(--bg); color: var(--ink);
-		font: 16px/1.5 Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; }
-	main { width: 100%; max-width: 22rem; padding: 2rem 1.75rem; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; }
-	img { display: block; margin-bottom: 1.25rem; }
-	h1 { font-size: 1.25rem; line-height: 1.3; margin: 0 0 0.25rem; }
-	p { margin: 0; color: var(--soft); }
-	form { display: grid; gap: 1rem; margin-top: 1.5rem; }
-	label { display: grid; gap: 0.35rem; font-size: 0.875rem; font-weight: 600; }
-	input { font: inherit; font-size: 1rem; font-weight: 400; color: var(--ink); background: var(--field); border: 1px solid var(--rule);
-		border-radius: 6px; padding: 0.55rem 0.7rem; }
-	input:focus { outline: 2px solid var(--soft); outline-offset: 1px; }
-	button { font: inherit; font-weight: 600; color: var(--button-ink); background: var(--button); border: 0; border-radius: 6px;
-		padding: 0.65rem 1rem; cursor: pointer; margin-top: 0.25rem; }
-	.message { margin-top: 1.25rem; color: var(--error); font-size: 0.9375rem; }
-	.message.plain { color: var(--soft); }
-	.note { margin-top: 1rem; font-size: 0.8125rem; }
-`;
-
-// Light or dark as chosen in the hub's menu, which Starlight saves in the browser as starlight-theme; the system's when
-// that is Auto or was never set. The office tools read the same key (alexandria_office, public/shared/theme.js).
-const THEME = `(() => {
-	let chosen = '';
-	try { chosen = localStorage.getItem('starlight-theme'); } catch {}
-	const light = chosen === 'light' || (chosen !== 'dark' && matchMedia('(prefers-color-scheme: light)').matches);
-	document.documentElement.dataset.theme = light ? 'light' : 'dark';
-})();`;
-
-const page = (title, body) => `<!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<script>${THEME}</script>
-<meta name="robots" content="noindex, nofollow">
-<title>${title}</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style>${STYLE}</style>
-<main>${body}</main>
-</html>
-`;
-
 function send(res, status, html, headers = {}) {
 	const body = Buffer.from(html);
 	res.writeHead(status, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Content-Length': body.length, ...headers });
@@ -291,21 +228,7 @@ function send(res, status, html, headers = {}) {
 
 const sendNote = (res, status, title, text) => send(res, status, page(title, `<h1>${title}</h1><p>${text}</p>`));
 
-function sendSignIn(res, status, { next = '/', name = '', message = '', plain = false } = {}) {
-	const body = `
-<img src="/favicon.svg" alt="" width="40" height="40">
-<h1>Sign In to Alexandria</h1>
-<p>The office's tools, guides and standards.</p>
-${message ? `<p class="message${plain ? ' plain' : ''}" role="alert">${message}</p>` : ''}
-<form method="post" action="/signin">
-	<input type="hidden" name="next" value="${escape(next)}">
-	<label>Username <input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required value="${escape(name)}"${name ? '' : ' autofocus'}></label>
-	<label>Passcode <input name="passcode" type="password" autocomplete="current-password" required${name ? ' autofocus' : ''}></label>
-	<button type="submit">Sign In</button>
-</form>
-<p class="note">You’ll stay signed in on this browser for 30 days.</p>`;
-	send(res, status, page('Sign In to Alexandria', body));
-}
+const sendSignIn = (res, status, options) => send(res, status, signInPage(options));
 
 const redirect = (res, location, headers = {}) =>
 	res.writeHead(303, { Location: location, 'Cache-Control': 'no-store', ...headers }).end();
@@ -367,8 +290,7 @@ async function handle(req, res) {
 	const session = readSession(req);
 	if (!session) {
 		if (req.method !== 'GET' && req.method !== 'HEAD') return sendNote(res, 401, 'Sign In First', 'Sign in to use this site.');
-		const here = url.pathname + url.search;
-		return redirect(res, here === '/' ? '/signin' : `/signin?next=${encodeURIComponent(here)}`);
+		return redirect(res, signInAddress(url));
 	}
 	// keep it going for another 30 days from today, once a day at most
 	if (session.expires - Date.now() < (SESSION_DAYS - 1) * DAY) {
